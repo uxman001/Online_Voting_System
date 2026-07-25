@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h2>{{ poll.title }}</h2>
+        </div>
+
+        <div class="card-body">
+
+            <p>{{ poll.description }}</p>
+
+            <h5 class="mb-4">
+                Total Votes:
+                <span class="badge bg-success">{{ total_votes }}</span>
+            </h5>
+
+            {% if total_votes == 0 %}
+
+                <div class="alert alert-warning">
+                    No votes have been cast yet.
+                </div>
+
+            {% else %}
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Option</th>
+                        <th>Votes</th>
+                        <th>Percentage</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for result in results %}
+
+                    <tr>
+
+                        <td>{{ result.option }}</td>
+
+                        <td>{{ result.votes }}</td>
+
+                        <td>
+
+                            {{ result.percentage }}%
+
+                            <div class="progress mt-2" style="height:25px;">
+
+                                {% if result.percentage >= 100 %}
+                                    <div class="progress-bar bg-success w-100">
+                                        {{ result.percentage }}%
+                                    </div>
+
+                                {% elif result.percentage >= 75 %}
+                                    <div class="progress-bar bg-success w-75">
+                                        {{ result.percentage }}%
+                                    </div>
+
+                                {% elif result.percentage >= 50 %}
+                                    <div class="progress-bar bg-info w-50">
+                                        {{ result.percentage }}%
+                                    </div>
+
+                                {% elif result.percentage >= 25 %}
+                                    <div class="progress-bar bg-warning w-25">
+                                        {{ result.percentage }}%
+                                    </div>
+
+                                {% else %}
+                                    <div class="progress-bar bg-danger" style="width:20%;">
+                                        {{ result.percentage }}%
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% endif %}
+
+            <a href="{{ url_for('polls') }}" class="btn btn-secondary">
+                Back to Polls
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

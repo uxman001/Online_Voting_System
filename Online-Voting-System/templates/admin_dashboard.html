@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Admin Dashboard</h2>
+    <div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body text-center">
+                <h3>{{ total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body text-center">
+                <h3>{{ total_polls }}</h3>
+                <p>Total Polls</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark shadow">
+            <div class="card-body text-center">
+                <h3>{{ total_votes }}</h3>
+                <p>Total Votes</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white shadow">
+            <div class="card-body text-center">
+                <h3>{{ active_polls }}</h3>
+                <p>Active Polls</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <a href="{{ url_for('create_poll') }}" class="btn btn-primary mb-3">
+        Create Poll
+    </a>
+
+    <hr>
+
+    {% for poll in polls %}
+
+        <div class="card mb-4">
+            <div class="card-body">
+
+                <h3>{{ poll.title }}</h3>
+
+                <p>{{ poll.description }}</p>
+
+                <h5>Options</h5>
+
+                <ul class="list-group mb-3">
+
+{% for option in poll.options %}
+
+<li class="list-group-item d-flex justify-content-between align-items-center">
+
+    {{ option.option_text }}
+
+    <a href="{{ url_for('delete_option', id=option.id) }}"
+       class="btn btn-danger btn-sm"
+       onclick="return confirm('Delete this option?');">
+        Delete
+    </a>
+
+</li>
+
+{% else %}
+
+<li class="list-group-item">
+    No options added yet.
+</li>
+
+{% endfor %}
+
+</ul>
+
+                <p>
+                    <strong>Starts:</strong>
+                    {{ poll.start_time if poll.start_time else "Not Set" }}
+                </p>
+
+                <p>
+                    <strong>Ends:</strong>
+                    {{ poll.end_time if poll.end_time else "Not Set" }}
+                </p>
+
+                {% if poll.start_time and now < poll.start_time %}
+                    <span class="badge bg-warning">Upcoming</span>
+
+                {% elif poll.end_time and now > poll.end_time %}
+                    <span class="badge bg-danger">Ended</span>
+
+                {% else %}
+                    <span class="badge bg-success">Active</span>
+                {% endif %}
+
+                <hr>
+
+                <a href="{{ url_for('add_option', poll_id=poll.id) }}" class="btn btn-secondary btn-sm">
+                    Add Option
+                </a>
+
+                <a href="{{ url_for('show_results', id=poll.id) }}" class="btn btn-success btn-sm">
+                    Show Results
+                </a>
+                
+                <a href="{{ url_for('edit_poll', id=poll.id) }}" class="btn btn-primary btn-sm">
+                    Edit
+                </a>
+
+                <a href="{{ url_for('hide_results', id=poll.id) }}" class="btn btn-warning btn-sm">
+                    Hide Results
+                </a>
+
+                <a href="{{ url_for('results', poll_id=poll.id) }}" class="btn btn-info btn-sm">
+                    View Results
+                </a>
+
+                <a href="{{ url_for('delete_poll', id=poll.id) }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this poll?');">
+                    Delete
+                </a>
+
+            </div>
+        </div>
+
+    {% else %}
+
+        <p>No polls available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

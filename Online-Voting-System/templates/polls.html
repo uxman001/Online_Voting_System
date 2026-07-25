@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Available Polls</h2>
+
+    {% if polls %}
+
+        {% for poll in polls %}
+
+        <div class="card mb-4 shadow-sm">
+
+            <div class="card-body">
+
+                <h3>{{ poll.title }}</h3>
+
+                <p>{{ poll.description }}</p>
+
+                <p>
+                    <strong>Starts:</strong>
+                    {{ poll.start_time if poll.start_time else "Not Set" }}
+                </p>
+
+                <p>
+                    <strong>Ends:</strong>
+                    {{ poll.end_time if poll.end_time else "Not Set" }}
+                </p>
+
+                {% if poll.start_time and now < poll.start_time %}
+
+                    <div class="alert alert-warning">
+                        Voting has not started yet.
+                    </div>
+
+                {% elif poll.end_time and now > poll.end_time %}
+
+                    <div class="alert alert-danger">
+                        Voting has ended.
+                    </div>
+
+                {% else %}
+
+                    <h5 class="mt-3">Options</h5>
+
+                    {% if poll.options %}
+
+                        <div class="list-group">
+
+                            {% for option in poll.options %}
+
+                                <a href="{{ url_for('vote', poll_id=poll.id, option_id=option.id) }}"
+                                   class="list-group-item list-group-item-action">
+
+                                    {{ option.option_text }}
+
+                                </a>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="text-muted">
+                            No options available for this poll.
+                        </p>
+
+                    {% endif %}
+
+                {% endif %}
+
+                <div class="mt-3">
+
+                    <a href="{{ url_for('results', poll_id=poll.id) }}"
+                       class="btn btn-info btn-sm">
+
+                        View Results
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="alert alert-info">
+            No active polls available.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Add Option</h2>
+
+    <h4>Poll: {{ poll.title }}</h4>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.option_text.label(class="form-label") }}
+            {{ form.option_text(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('admin') }}" class="btn btn-secondary">Back</a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

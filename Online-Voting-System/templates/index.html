@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center">
+
+        <h1 class="display-4 fw-bold">
+            🗳 Online Voting System
+        </h1>
+
+        <p class="lead mt-3">
+            A secure and easy-to-use platform for creating polls, casting votes,
+            and viewing election results.
+        </p>
+
+        <hr class="my-4">
+
+        {% if current_user.is_authenticated %}
+
+            <h4>Welcome, {{ current_user.username }}!</h4>
+
+            <p class="text-muted">
+                You are logged in. Click below to participate in available polls.
+            </p>
+
+            <a href="{{ url_for('polls') }}" class="btn btn-primary btn-lg">
+                View Polls
+            </a>
+
+        {% else %}
+
+            <p class="text-muted">
+                Please log in or create an account to start voting.
+            </p>
+
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-2">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}" class="btn btn-success btn-lg">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="row mt-5">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>🔒 Secure Voting</h4>
+                    <p>Each registered user can vote only once in each poll.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>📊 Live Results</h4>
+                    <p>Admins can choose when voting results become visible.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>⚡ Easy Management</h4>
+                    <p>Create polls, add options, and manage elections from the admin dashboard.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
